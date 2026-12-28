@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Remmhie’s Confectionery | Cakes and Treats in Ibadan</title>
+  <meta name="claude:search" content="A demo bakery website for Remmhie’s Confectionery in Ibadan. Visitors browse cakes, gifts and food, build an order basket and send it on WhatsApp." />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="demo">Demo website for presentation</div>
+  <header>
+    <a class="logo" href="#home">Remmhie’s <span>Confectionery</span></a>
+    <button id="toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="nav"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#custom">Custom Order</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <p class="tag">★ 5.0 from 12 Google reviews</p>
+        <h1>Sweet moments, made to order</h1>
+        <p>Custom cakes, small chops, peppered treats and gift boxes in Ibadan.</p>
+        <a class="btn" href="#menu">Order Now</a>
+        <a class="btn outline" href="#custom">Design a Cake</a>
+      </div>
+      <button class="pic big p-hero" data-name="Our cupcakes" aria-label="Enlarge cupcake picture"></button>
+    </section>
+    <section id="menu" class="wrap">
+      <h2>Our Menu</h2>
+      <p>Add what you like, then send your order on WhatsApp.</p>
+      <div id="filters"></div>
+      <div id="items" class="grid"></div>
+    </section>
+    <section id="about" class="wrap">
+      <h2>About Us</h2>
+      <p>Remmhie’s Confectionery is a women-owned catering business making delicious, healthy, classy and affordable desserts and finger foods.</p>
+      <div class="grid">
+        <article class="card"><h3>Made your way</h3><p>Choose flavours, colours, designs and budget.</p></article>
+        <article class="card"><h3>Delivered to you</h3><p>Delivery is available. Ask about your area.</p></article>
+        <article class="card"><h3>Loved by customers</h3><p>Reviewers praise the fresh taste, good service and friendly prices.</p></article>
+      </div>
+    </section>
+    <section id="custom" class="wrap split">
+      <div>
+        <h2>Design Your Cake</h2>
+        <p>Tell us your idea and we’ll confirm the price on WhatsApp.</p>
+        <button class="pic big p-pinkbday" data-name="Birthday cake" aria-label="Enlarge birthday cake picture"></button>
+      </div>
+      <form id="form">
+        <label>Your name<input name="Name" required /></label>
+        <label>Occasion<input name="Occasion" required /></label>
+        <label>Date needed<input type="date" name="Date needed" required /></label>
+        <label>Size<select name="Size"><option>6-inch</option><option>8-inch</option><option>Not sure</option></select></label>
+        <label>Flavour, colour and design<textarea name="Details" rows="3" required></textarea></label>
+        <a class="btn" id="send" href="#custom" target="_blank" rel="noopener">Send on WhatsApp</a>
+      </form>
+    </section>
+    <section id="contact" class="wrap split">
+      <div>
+        <h2>Contact Us</h2>
+        <p>Phone: <a href="tel:+2348088005320">0808 800 5320</a></p>
+        <p>Open 24 hours, as listed on Google</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348088005320">Chat on WhatsApp</a>
+      </div>
+      <div class="map">
+        <h3>Ibadan</h3>
+        <p>Find us on Google Maps</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Remmhie%27s+Confectionery+Ibadan">View on Maps</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="grid">
+      <div><h3>Remmhie’s Confectionery</h3><p>Cakes, treats and gifts for your special moments.</p></div>
+      <div class="links"><h3>Explore</h3><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#custom">Custom Order</a><a href="#contact">Contact</a></div>
+      <div><h3>Order</h3><p>Ibadan, Nigeria<br />0808 800 5320<br />Delivery available</p></div>
+    </div>
+    <p class="copy">© 2026 Remmhie’s Confectionery. Demo website.</p>
+  </footer>
+  <button id="cartButton" class="btn" hidden></button>
+  <dialog id="cart">
+    <h2>Your Order</h2>
+    <ul id="lines"></ul>
+    <p id="total"></p>
+    <a class="btn" id="order" target="_blank" rel="noopener">Send order on WhatsApp</a>
+    <form method="dialog"><button class="btn outline">Keep shopping</button></form>
+  </dialog>
+  <dialog id="viewer"><div class="pic"></div><p></p><form method="dialog"><button class="btn">Close</button></form></dialog>
+  <script>
+    const WHATSAPP = "2348088005320";
+    const products = [["Peppered", "Special Peppered Chicken", 5000, "chicken", "3 chicken cuts, extra spicy or regular."], ["Peppered", "Peppered Turkey", 7000, "turkey", "3 cuts of fresh turkey, made to an original recipe."], ["Cakes", "6-inch Birthday Cake", 15000, "cake6", "Your flavour, colour and design."], ["Cakes", "6-inch Customised Cake", 15000, "pink6", "For intimate birthday celebrations."], ["Cakes", "8-inch Celebration Cake", 23000, "cake8", "One layer, your flavour and a simple design."], ["Cakes", "Football-Themed Cake", 38000, "football", "For your football lover. Price varies with design."], ["Cakes", "Red Velvet Naked Cake", 6000, "velvet", "Freshly baked, without icing."], ["Cakes", "Customised Themed Cake", 20000, "", "Your theme, colours and occasion."], ["Gifts", "Customised Gift Box", 10000, "gift", "Curated for birthdays, anniversaries and more."], ["Gifts", "Menstrual Care Gift Box", 45000, "care", "Essential products and thoughtful extras."], ["Gifts", "Money Bouquet", 25000, "money", "Arranged to your budget."], ["Banana bread", "Mini Banana Bread", 1800, "mini", "Oreo, coconut, chocolate chip or plain."], ["Banana bread", "Maxi Banana Bread", 6000, "maxi", "A larger loaf with your choice of topping."], ["Small chops", "Small Chops Combo", 3500, "chops", "2 samosas, 1 spring roll, 5 puff-puffs, peppered chicken and sauce."], ["Small chops", "Customised Small Chops Platter", 5500, "platter", "For birthdays, parties and events."], ["Food trays", "Customised Food Tray", 25000, "", "Meals, fruits and snacks for your occasion."]];
+    const basket = new Map();
+    const $ = (selector) => document.querySelector(selector);
+    const money = (amount) => "₦" + amount.toLocaleString("en-NG");
+    const whatsappLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+    // Menu cards and category buttons
+    $("#items").innerHTML = products.map(([group, name, price, photo, about], index) => `
+      <article class="card" data-group="${group}">
+        ${photo ? `<button class="pic p-${photo}" data-name="${name}" aria-label="Enlarge ${name}"></button>` : `<div class="pic none">Photo coming soon</div>`}
+        <h3>${name}</h3>
+        <p>${about}</p>
+        <p class="price">${money(price)}</p>
+        <button class="btn add" data-index="${index}">Add to order</button>
+      </article>`).join("");
+
+    $("#filters").innerHTML = ["All", ...new Set(products.map((p) => p[0]))]
+      .map((group) => `<button aria-pressed="${group === "All"}">${group}</button>`).join("");
+
+    $("#filters").addEventListener("click", (event) => {
+      if (!event.target.matches("button")) return;
+      const chosen = event.target.textContent;
+      document.querySelectorAll("#filters button").forEach((b) => b.setAttribute("aria-pressed", b === event.target));
+      document.querySelectorAll("#items .card").forEach((card) => {
+        card.hidden = chosen !== "All" && card.dataset.group !== chosen;
+      });
+    });
+
+    // Order basket
+    function drawBasket() {
+      let total = 0;
+      let count = 0;
+      const lines = [];
+      $("#lines").innerHTML = [...basket].map(([index, quantity]) => {
+        const [, name, price] = products[index];
+        total += price * quantity;
+        count += quantity;
+        lines.push(`${quantity} x ${name} (${money(price * quantity)})`);
+        return `<li><span>${name}</span><span><button data-i="${index}" data-step="-1" aria-label="Remove one">−</button> ${quantity} <button data-i="${index}" data-step="1" aria-label="Add one">+</button></span></li>`;
+      }).join("");
+      $("#total").textContent = `Total: ${money(total)} (delivery not included)`;
+      $("#order").href = whatsappLink(`Hello Remmhie’s, I would like to order:\n${lines.join("\n")}\nTotal: ${money(total)}\nDelivery address:\nDate needed:`);
+      $("#cartButton").textContent = `View order (${count})`;
+      $("#cartButton").hidden = count === 0;
+      if (count === 0) $("#cart").close();
+    }
+
+    function change(index, step) {
+      const quantity = (basket.get(index) || 0) + step;
+      if (quantity > 0) basket.set(index, quantity);
+      else basket.delete(index);
+      drawBasket();
+    }
+
+    document.addEventListener("click", (event) => {
+      const add = event.target.closest(".add");
+      const step = event.target.closest("[data-step]");
+      const picture = event.target.closest("button.pic");
+      if (add) change(Number(add.dataset.index), 1);
+      if (step) change(Number(step.dataset.i), Number(step.dataset.step));
+      if (picture) {
+        $("#viewer .pic").className = picture.className.replace("big", "");
+        $("#viewer p").textContent = picture.dataset.name;
+        $("#viewer").showModal();
+      }
+    });
+    $("#cartButton").addEventListener("click", () => $("#cart").showModal());
+
+    // Custom cake form
+    $("#send").addEventListener("click", (event) => {
+      if (!$("#form").reportValidity()) return event.preventDefault();
+      const details = [...new FormData($("#form"))].map((field) => field.join(": ")).join("\n");
+      event.currentTarget.href = whatsappLink(`Hello Remmhie’s, I would like a custom cake.\n${details}`);
+    });
+    $("#form").addEventListener("submit", (event) => event.preventDefault());
+
+    // Side menu
+    function setMenu(open) {
+      $("header").classList.toggle("open", open);
+      $("#toggle").textContent = open ? "✕" : "☰";
+      $("#toggle").setAttribute("aria-expanded", open);
+      $("#toggle").setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    $("#toggle").addEventListener("click", () => setMenu(!$("header").classList.contains("open")));
+    $("#nav").addEventListener("click", (event) => { if (event.target.matches("a")) setMenu(false); });
+    addEventListener("keydown", (event) => { if (event.key === "Escape") setMenu(false); });
+  </script>
+</body>
+</html>
