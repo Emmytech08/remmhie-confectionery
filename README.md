@@ -12,4 +12,4 @@ Open index.html in a browser.
 - WhatsApp number: `WHATSAPP` in index.html. Also update the
   phone and wa.me links in the page.
 - Menu and prices: `products` list in index.html
-- Photos: bottom of style.css
+- Photos: bottom of style.css"# remmhie-confectionery" 
